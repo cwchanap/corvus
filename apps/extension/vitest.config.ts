@@ -14,8 +14,10 @@ export default defineConfig({
         // @solidjs/testing-library with its own copy of solid-js, breaking
         // the reactive graph (signals set by component code don't notify
         // computations tracked by the other copy).
-        deps: {
-            inline: [/solid-js/, /@solidjs/],
+        server: {
+            deps: {
+                inline: [/solid-js/, /@solidjs/],
+            },
         },
         coverage: {
             provider: "v8",
